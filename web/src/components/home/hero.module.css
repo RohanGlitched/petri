@@ -418,7 +418,7 @@
    headline's first line sat under the bar. Keep the first row of live numbers (the agar's figure is in the coin band below). */
 @media (max-width: 600px) and (max-height: 740px) {
   .stats > div:nth-last-child(-n + 2) { display: none; }
-  .live { margin-bottom: 10px; }
-  .row { margin-bottom: 14px; }
-  .cue { margin-top: 12px; padding-top: 10px; }
+  .live { margin-bottom: 4px; }
+  .row { margin-bottom: 10px; }
+  .cue { margin-top: 6px; padding-top: 6px; }
 }
