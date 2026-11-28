@@ -79,6 +79,8 @@ export const BENCH_ACCOUNTS = [
   "1295a926f71804ce1c712fadc641db8a59017e677cb703424d6a398f8274296e",
   // The team's check of mainnet free play when it reopened for the finalist round (28 Nov): colony "Team check".
   "20a20a2a6f92d3137b24ace89c741341fb7645eaa9d70ed2eb46c83ef29b6173",
+  // The team's finalist film (28 Nov): one free mainnet colony, "Film demo", started on camera.
+  "8714723c87680a9b59d77fab7d4656c09cb0df27012ef21d3375b18d94c54036",
 ];
 
 /** Who an account plays for: the house strains, the team (its bench, and any account it made: every petri-*.testnet
