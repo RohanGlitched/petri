@@ -175,6 +175,17 @@ export const PINNED_IMAGES = [
     rt_mr1: "4ae609807c765916a31d724786ed74bcb97e168a9d937b04936aeef2015c907eba5ac352c6bcd749c246fd62ffb659ec",
     rt_mr2: "bd67ab7554dc27ab03a077bc1447a1a67d0624ff547c4c809a8626f12d6a89712f8ec60e781e99b98208574065d21a71",
   },
+  {
+    // NEAR AI rolled its GLM machines to a new build by 2026-11-28: new firmware (MRTD), kernel and initramfs
+    // (RTMR1-2) and OS image hash; RTMR0 unchanged. The agents failed closed on it until it was reviewed here.
+    name: "dstack-nvidia-0.5.11 / 0.5.12 (new build), 8 GPUs",
+    source: "pinned from observation on 2026-11-28 (32 signer quotes in 8 fresh reports, 2 signers, all identical; DCAP verified, TCB UpToDate, not debug)",
+    os_image_hash: "3bb7d262416f47db06855d7b7cf7d380538747206014b3c0adcddfef9b7c4ef2",
+    mr_td: "e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae",
+    rt_mr0: "bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d9687590",
+    rt_mr1: "786417fa26b5d90d1289025506055e511ff09fd608f4727bb3cf159279a52af23117b6248024d0b186aceabebf6f86ec",
+    rt_mr2: "41800152afda682372d33b484e357002e2b179f64b7882e0f0529ad2373ad93898a3b4d3ffb9a433f406b986d4f4f291",
+  },
 ];
 
 /**
@@ -204,6 +215,13 @@ export function pyCanonicalJson(v) {
 // (prod/, never experiments/) that start a glm53 service. Seen on 2026-11-10: prod/GLM-5.3-Flash-SGL-TP2x4-W4AFP8-
 // V12Q8.yaml (sha256 e88b040e…) on one machine, prod/small-models.yaml (sha256 5cd125c7…) on the other.
 const PROD_COMPOSE = /^prod\/[\w.-]+\.ya?ml$/;
+// The service a production compose file must start for each model the strains may ask. Seen on 2026-11-28 for DeepSeek:
+// prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml starting proxy-dsv41 (and its abliterated twin).
+export const MODEL_SERVICES = [
+  [/^z-ai\/glm-5\.3/i, /glm53/i, "GLM"],
+  [/^deepseek-ai\/DeepSeek-V4\.1-Flash-1017$/i, /dsv41/i, "DeepSeek V4.1 Flash"],
+];
+const serviceFor = (model) => MODEL_SERVICES.find(([m]) => m.test(String(model ?? ""))) ?? MODEL_SERVICES[0];
 const MAINTENANCE_COMPOSE = /^prod\/rotate-compose-manager-token\.ya?ml$/;
 
 /**
@@ -214,7 +232,8 @@ const MAINTENANCE_COMPOSE = /^prod\/rotate-compose-manager-token\.ya?ml$/;
  * compose_up still running (a maintenance file brought up and down again is skipped) to be a production file that
  * starts a glm53 service. Returns { ok, latest, checks }.
  */
-export async function checkComposeManager(cm, { nonce, modelQuote, verify = verifyQuote } = {}) {
+export async function checkComposeManager(cm, { nonce, modelQuote, verify = verifyQuote, model = null } = {}) {
+  const [, service, family] = serviceFor(model);
   const checks = [];
   const add = (name, ok, detail = "") => checks.push({ name, ok: !!ok, detail });
   if (!cm || !Array.isArray(cm.actions)) {
@@ -241,10 +260,10 @@ export async function checkComposeManager(cm, { nonce, modelQuote, verify = veri
     if (a?.action === "compose_down") downAfter.add(a.file);
     else if (a?.action === "compose_up" && !(MAINTENANCE_COMPOSE.test(a.file) && downAfter.has(a.file))) latest = a;
   }
-  const glm = !!latest && cm.actions.some((a) => a?.action === "compose_up" && a.file === latest.file && (a.services ?? []).some((s) => /glm53/i.test(s)));
+  const serves = !!latest && cm.actions.some((a) => a?.action === "compose_up" && a.file === latest.file && (a.services ?? []).some((s) => service.test(s)));
   add(
-    "the latest compose_up is a production GLM compose file",
-    !!latest && PROD_COMPOSE.test(latest.file) && !MAINTENANCE_COMPOSE.test(latest.file) && glm,
+    `the latest compose_up is a production ${family} compose file`,
+    !!latest && PROD_COMPOSE.test(latest.file) && !MAINTENANCE_COMPOSE.test(latest.file) && serves,
     latest ? `${latest.file} (file_sha256 ${latest.file_sha256}, tag ${latest.tag}, commit ${String(latest.commit).slice(0, 12)}, ${latest.timestamp})` : "no compose_up in the log",
   );
   return { ok: checks.every((c) => c.ok), latest, checks };
@@ -281,7 +300,7 @@ export async function verifySignerQuotes(att, verify = verifyQuote, { composeMan
     // A verified, non-debug quote on an accepted TCB whose image is not pinned: NEAR AI may have rolled a new image.
     // It still fails (closed); its measurements are kept so a person can review them and add a pin (docs/TEE.md).
     if (q.ok && !machine.image) att.unpinned.push(unpinnedImage(s, q));
-    const cm = q.ok && machine.ok && composeManager ? await checkComposeManager(s.compose_manager, { nonce: att.nonce, modelQuote: q, verify }) : null;
+    const cm = q.ok && machine.ok && composeManager ? await checkComposeManager(s.compose_manager, { nonce: att.nonce, modelQuote: q, verify, model: att.model }) : null;
     if (cm && !cm.ok) att.rejected.push({ address: s.address, model_name: s.model_name, why: [`compose manager: ${cm.checks.filter((c) => !c.ok).map((c) => `${c.name} (${c.detail})`).join(", ")}`] });
     else if (q.ok && q.report_data === expectedReportData(s.address, att.nonce) && machine.ok)
       kept.push({ ...s, tcb_status: q.status, advisory_ids: q.advisory_ids ?? [], image: machine.image?.name ?? null, compose: cm?.latest ? { file: cm.latest.file, file_sha256: cm.latest.file_sha256 } : null });
@@ -328,7 +347,9 @@ export function verifyAnswer({ signature, requestBody, responseBody, model, atte
   const recovered = recoverPersonal(text, signature.signature);
   checks.sigOk = !!recovered && lower(recovered) === signingAddress;
   const matches = attestation?.ok ? attestation.signers.filter((s) => s.address === signingAddress && s.algo === "ecdsa") : [];
-  checks.attested = matches.length === 1;
+  // One enclave app can run as several replicas that share its KMS-derived key, so a report may name the same signer
+  // more than once (NEAR AI's DeepSeek V4.1 Flash does); every entry kept here has passed its own quote checks.
+  checks.attested = matches.length >= 1;
   const failed = Object.entries(checks).filter(([, v]) => !v).map(([k]) => k);
   let reason = null;
   if (!attestation) reason = "no attestation report";

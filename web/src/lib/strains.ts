@@ -56,7 +56,7 @@ export const keeperOn = (net: Network) => accountOn("keeper", net);
 
 /** The models the strains can think with (agents/model.mjs): NEAR AI Cloud first (TEE-verified), Claude Haiku second. */
 export const CLAUDE_MODEL = "claude-haiku-5-5";
-export const NEARAI_MODEL = "z-ai/glm-5.3-flash";
+export const NEARAI_MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1017";
 
 const ALL = [...strainsOn("testnet"), ...strainsOn("mainnet")];
 
@@ -77,6 +77,8 @@ export const BENCH_ACCOUNTS = [
   "3e5504718e82cf2345f90b104be8164084f63d66c1c8e5a6c22d6c41188e6099",
   "6e82be87443737e311a1f8f5439793512b44486ffc8f8533f6ed3aeb95c8a938",
   "1295a926f71804ce1c712fadc641db8a59017e677cb703424d6a398f8274296e",
+  // The team's check of mainnet free play when it reopened for the finalist round (28 Nov): colony "Team check".
+  "20a20a2a6f92d3137b24ace89c741341fb7645eaa9d70ed2eb46c83ef29b6173",
 ];
 
 /** Who an account plays for: the house strains, the team (its bench, and any account it made: every petri-*.testnet

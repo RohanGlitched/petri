@@ -939,7 +939,7 @@ before the model sees them (`Engine.pact_breach`, from `pacts_of`). A pact lasts
 planting gap on mainnet, capped at `pact_max_gens`. Raids aimed at the payer from beyond the radius are not forbidden
 by the contract; the agents still score each pair's faith kept or broken and show it to the next council.
 
-The strains ask NEAR AI Cloud first (`z-ai/glm-5.3-flash`, served inside a TEE) and Claude Haiku (`claude-haiku-5-5`,
+The strains ask NEAR AI Cloud first (`deepseek-ai/DeepSeek-V4.1-Flash-1017` since 28 November 2026, `z-ai/glm-5.3-flash` before it; served inside a TEE) and Claude Haiku (`claude-haiku-5-5`,
 within a fixed dollar budget) when NEAR AI does not answer (`PETRI_MODELS`, `nearai,claude` by default). Every NEAR AI
 answer is checked (`agents/tee.mjs`): the enclave signs `<model>:<sha256 of the request body>:<sha256 of the response
 body>` as an Ethereum personal message (EIP-191); the agent checks both hashes are of exactly what it sent and received,

@@ -15,7 +15,7 @@ import Anthropic from "@anthropic-ai/sdk";
 
 const BASE = process.env.NEARAI_BASE_URL ?? "https://cloud-api.near.ai/v1";
 const KEY = process.env.NEARAI_API_KEY ?? "";
-export const MODEL = process.env.NEARAI_MODEL ?? "z-ai/glm-5.3-flash";
+export const MODEL = process.env.NEARAI_MODEL ?? "deepseek-ai/DeepSeek-V4.1-Flash-1017";
 
 // Where each NEAR AI answer (the exact request and response bytes, the signature, the verdict) and each attestation
 // report is archived, so anyone can re-check a move later: <dir>/tee/<sha256 of the response body>.json and
@@ -295,8 +295,10 @@ async function askNearAI(system, user, maxTokens, purpose = "move") {
       max_tokens: maxTokens,
       temperature: 0.7,
       response_format: { type: "json_object" },
-      // GLM thinks before answering by default; a move needs a short JSON answer, so thinking is off (1-2 s, not 10).
-      ...(process.env.NEARAI_THINKING === "1" ? {} : { chat_template_kwargs: { enable_thinking: false } }),
+      // The models think before answering by default; a move needs a short JSON answer, so thinking is off (1-2 s).
+      // GLM's template reads enable_thinking, DeepSeek V4.1's reads thinking (GLM stopped honouring its switch by
+      // 2026-11-28 and spent every token reasoning, which is why the strains moved to DeepSeek V4.1 Flash).
+      ...(process.env.NEARAI_THINKING === "1" ? {} : { chat_template_kwargs: { enable_thinking: false, thinking: false } }),
     });
     requestSha = sha256Hex(requestBody);
     const res = await fetch(`${BASE}/chat/completions`, {

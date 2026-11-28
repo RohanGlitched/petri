@@ -72,7 +72,7 @@ const opt = (name) => {
 const flag = (name) => args.includes(`--${name}`);
 const VALUED = new Set(["--net", "--log", "--account", "--pccs", "--source", "--models"]);
 // The models a signed answer may name: the strains ask z-ai/glm-5.3-flash (agents/model.mjs NEARAI_MODEL).
-const MODELS = (opt("models") ?? process.env.PETRI_TEE_MODELS ?? "z-ai/glm-5.3-flash").split(",").map((m) => m.trim()).filter(Boolean);
+const MODELS = (opt("models") ?? process.env.PETRI_TEE_MODELS ?? "deepseek-ai/DeepSeek-V4.1-Flash-1017,z-ai/glm-5.3-flash").split(",").map((m) => m.trim()).filter(Boolean);
 const target = args.find((a, i) => !a.startsWith("--") && !VALUED.has(args[i - 1]));
 if (!target) {
   console.error("usage: node scripts/verify-tee.mjs <tx hash | move.json> [--net testnet|mainnet] [--account <signer>] [--source proxy|vm|snapshot|<url>] [--no-dcap] [--pccs intel] [--json]");
@@ -298,12 +298,13 @@ async function main() {
     const att = checkAttestation(attText, { nonce: rec.nonce, model: asked });
     const report = JSON.parse(attText);
     const named = att.signers.filter((s) => s.address === address);
-    check("the report echoes the runner's nonce and one model attestation for that model names the signer, bound by the quote's report_data", att.ok && named.length === 1, named.length === 1 ? `nonce ${String(rec.nonce).slice(0, 16)}…, signer ${address}` : att.reason ?? "the signer is not named");
+    check("the report echoes the runner's nonce and a model attestation for that model names the signer, bound by the quote's report_data", att.ok && named.length >= 1, named.length >= 1 ? `nonce ${String(rec.nonce).slice(0, 16)}…, signer ${address}${named.length > 1 ? `, named by ${named.length} replicas (each checked below)` : ""}` : att.reason ?? "the signer is not named");
     const gw = report.gateway_attestation?.signing_address?.toLowerCase();
     check("the signer is not the gateway's address", address !== gw, `gateway ${gw}`);
-    const entry = (report.model_attestations ?? []).find((a) => a.signing_address?.toLowerCase() === address && a.model_name === asked);
-    if (!entry) check("attestation binds the signer to a verified TDX quote", false, "no model attestation for the signer");
-    else {
+    // A replicated enclave app shares one signing key, so several entries may name the signer: every one is checked.
+    const entries = (report.model_attestations ?? []).filter((a) => a.signing_address?.toLowerCase() === address && a.model_name === asked);
+    if (!entries.length) check("attestation binds the signer to a verified TDX quote", false, "no model attestation for the signer");
+    else for (const entry of entries) {
       const tcb = typeof entry.info?.tcb_info === "string" ? JSON.parse(entry.info.tcb_info) : entry.info?.tcb_info;
       const rawEvents = typeof entry.event_log === "string" ? JSON.parse(entry.event_log) : entry.event_log ?? tcb?.event_log ?? [];
       const events = typeof rawEvents === "string" ? JSON.parse(rawEvents) : rawEvents;
@@ -325,7 +326,7 @@ async function main() {
           const machine = checkMachine(q);
           for (const c of machine.checks) check(c.name, c.ok, c.detail);
           check("os_image_hash in the event log (bound by RTMR3) is the pinned image's", !!machine.image && osImage === machine.image.os_image_hash, `os_image_hash ${osImage ?? "not in the event log"}`);
-          const cm = await checkComposeManager(entry.compose_manager_attestation, { nonce: rec.nonce, modelQuote: q, verify: (x) => verifyQuote(x, { pccsUrl: pccs }) });
+          const cm = await checkComposeManager(entry.compose_manager_attestation, { nonce: rec.nonce, modelQuote: q, verify: (x) => verifyQuote(x, { pccsUrl: pccs }), model: entry.model_name });
           for (const c of cm.checks) check(c.name, c.ok, c.detail);
         }
       }
@@ -378,7 +379,7 @@ const TRUSTED = [
   "  - NEAR AI's KMS, which derives the enclave's signing key for its app, and NEAR AI's compose repository, whose file",
   "    the compose manager reports by path and sha256 (the file's contents are not published with the report).",
   "  - The NVIDIA GPU evidence (nvidia_payload): send it to NVIDIA's NRAS to check the GPUs; this script does not.",
-  `  - The pinned image values (agents/tee.mjs): ${PINNED_IMAGES[0].source}; no published reference values were found.`,
+  `  - The pinned image values (agents/tee.mjs): ${PINNED_IMAGES.map((p) => p.source).join('; ')}; no published reference values were found.`,
   "  - Intel's collateral (fetched by dcap-qvl through Phala's PCCS, or Intel's with --pccs intel).",
   "  - That the house asked once. The model answers at temperature 0.7, so the house could ask it several times within",
   "    the window and plant the answer it prefers; every answer would verify. The runner asks once per move, archives",

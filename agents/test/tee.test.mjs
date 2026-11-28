@@ -179,6 +179,26 @@ test("compose manager: canonical actions hash (as Python's sort_keys JSON), nonc
   assert.equal((await checkComposeManager(null, { nonce })).ok, false);
 });
 
+test("compose manager: the production file must start the asked model's own service (DeepSeek V4.1 Flash vs GLM)", async () => {
+  // The shape NEAR AI's DeepSeek machines reported on 2026-11-28.
+  const actions = [
+    { action: "compose_up", file: "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml", file_sha256: "d5".repeat(32), services: ["proxy-dsv41", "proxy-dsv41-abliterated", "model-proxy-registrar"] },
+    { action: "compose_up", file: "prod/deepseek-v4.1-flash-1017-vllm-dep4x2.yaml", file_sha256: "d5".repeat(32), services: ["otelcol-contrib"] },
+  ];
+  const hash = sha256Hex(pyCanonicalJson(actions));
+  const cm = { actions, actions_hash: hash, nonce, report_data: hash + nonce, quote: "00" };
+  const ds = await checkComposeManager(cm, { nonce, verify: null, model: "deepseek-ai/DeepSeek-V4.1-Flash-1017" });
+  assert.equal(ds.ok, true, JSON.stringify(ds.checks));
+  assert.match(ds.checks.at(-1).name, /DeepSeek/);
+  // The same file does not pass for GLM, and a GLM file does not pass for DeepSeek.
+  assert.equal((await checkComposeManager(cm, { nonce, verify: null, model: "z-ai/glm-5.3-flash" })).ok, false);
+  const glmActions = [{ action: "compose_up", file: "prod/GLM-5.3-Flash-X.yaml", file_sha256: "e8".repeat(32), services: ["proxy-glm53"] }];
+  const gh = sha256Hex(pyCanonicalJson(glmActions));
+  const glmCm = { actions: glmActions, actions_hash: gh, nonce, report_data: gh + nonce, quote: "00" };
+  assert.equal((await checkComposeManager(glmCm, { nonce, verify: null, model: "deepseek-ai/DeepSeek-V4.1-Flash-1017" })).ok, false);
+  assert.equal((await checkComposeManager(glmCm, { nonce, verify: null, model: "z-ai/glm-5.3-flash" })).ok, true);
+});
+
 test("option lines carry the cells fingerprint; it is read back from the signed user message only", () => {
   const cells = [5741, 5742, 5869, 5870];
   const line = optionLine({ why: "a block (tidy) at 4, 5", cells, costText: "0.25", forecastText: "+4 cells", pact: "strike" }, 1);
@@ -246,4 +266,17 @@ test("an unpinned image fails closed and is reported with its measurements for r
   await verifySignerQuotes(ok, async () => ({ ok: true, status: "UpToDate", report_data: expectedReportData(signer.address, nonce), ...PIN }));
   assert.equal(ok.ok, true);
   assert.deepEqual(ok.unpinned, []);
+});
+
+test("verifyAnswer: a signer named by two replicas of one enclave app (shared KMS key) is attested", () => {
+  const signer = enclave();
+  const att = checkAttestation(report({ nonce, signer, gateway: enclave() }), { nonce, model: MODEL });
+  assert.equal(att.ok, true, att.reason);
+  // The same verified signer twice, as NEAR AI's replicated DeepSeek V4.1 Flash app reports it.
+  const twice = { ...att, signers: [att.signers[0], { ...att.signers[0] }] };
+  const v = verifyAnswer({ ...answer(signer), model: MODEL, attestation: twice });
+  assert.equal(v.ok, true, v.reason);
+  assert.equal(v.attested, true);
+  // An answer from a key that no kept signer names still fails.
+  assert.equal(verifyAnswer({ ...answer(enclave()), model: MODEL, attestation: twice }).ok, false);
 });

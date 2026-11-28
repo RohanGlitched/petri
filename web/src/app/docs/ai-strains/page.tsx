@@ -264,7 +264,7 @@ Plantings you can make:
           <tr>
             <th>Model</th>
             <td>
-              An open model, <C>z-ai/glm-5.3-flash</C> by default (<C>NEARAI_MODEL</C>), at <C>https://cloud-api.near.ai/v1</C>, running inside a TEE
+              An open model, <C>deepseek-ai/DeepSeek-V4.1-Flash-1017</C> by default since 28 November (<C>z-ai/glm-5.3-flash</C> before; <C>NEARAI_MODEL</C>), at <C>https://cloud-api.near.ai/v1</C>, running inside a TEE
             </td>
             <td>
               <C>claude-haiku-5-5</C> (<C>CLAUDE_MODEL</C>)
@@ -293,7 +293,7 @@ Plantings you can make:
         <strong>How an answer is verified.</strong> NEAR AI Cloud signs the text <C>&lt;model&gt;:&lt;sha256 of the request body&gt;:&lt;sha256 of the response body&gt;</C> with an ECDSA key made inside the enclave, as an Ethereum personal message (EIP-191). For every answer the runner checks three things: the two hashes are of exactly the bytes it sent and received, the signature recovers to the signing address, and that address is one the enclave&rsquo;s attestation report names (the report carries the Intel TDX quote and NVIDIA GPU evidence; its hash is recorded). A move&rsquo;s log entry carries <C>tee</C>: <C>{`{ ok, recovered, signingAddress, requestHashOk, responseHashOk, sigOk, attested }`}</C>. On 10 November 2026, NEAR AI&rsquo;s first day as the first model, every move it chose had verified: 25 of the latest 200 moves in the testnet log, and 25 of the 48 in the mainnet log, and the <Ext href={`${SITE}/judges`}>judge desk</Ext> counts them live.
       </p>
       <p>
-        The live log window reports the configured providers as <C>z-ai/glm-5.3-flash / claude-haiku-5-5</C>. Each logged move says which model decided (<C>decided_by: &quot;model&quot;</C> and <C>model</C>), or that the rules did (<C>decided_by: &quot;rules&quot;</C>, with the model&rsquo;s error if one failed).
+        The live log window reports the configured providers as <C>deepseek-ai/DeepSeek-V4.1-Flash-1017 / claude-haiku-5-5</C>. Each logged move says which model decided (<C>decided_by: &quot;model&quot;</C> and <C>model</C>), or that the rules did (<C>decided_by: &quot;rules&quot;</C>, with the model&rsquo;s error if one failed).
       </p>
 
       <H2 id="injection">Prompt-injection defenses</H2>
