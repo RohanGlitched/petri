@@ -33,6 +33,9 @@
 | 2 | Open **[/verify](https://www.playpetri.xyz/verify)** | Your browser downloads the whole ledger at one final block, rebuilds the dish with the contract's own Rust core and shows 43 checks and a row on the contract's keys (0 on mainnet), ending **Everything matches.** (The terminal script below splits a few of those rows finer and re-reads the chain, board and code hashes from a second and third provider, so it prints 46.) |
 | 3 | Open **[/break](https://www.playpetri.xyz/break)**, make a guest colony first (one press there, or **Start my colony** on /dish), then press any **Try it** | A real transaction signed by a guest key in your browser, refused by the contract, with NEAR's own error text and a link to the failed transaction. 13 attacks you can send, plus 3 a guest key cannot even sign, recorded with near-cli. |
 | 4 | Open **[/dish](https://www.playpetri.xyz/dish)**, type a name, press **Start my colony** | In about 20 seconds (a proof of work in your browser, then the relayer creates a guest account and joins the dish), your colony is on `petri-v6.testnet` with a link to its transaction. No wallet, seed phrase or gas prompt. |
+| 5 | Open **[/dish?net=mainnet](https://www.playpetri.xyz/dish?net=mainnet)**, press **Play free on mainnet (no wallet)** (judge code optional) | The same in about 20 seconds on `petri-dish.near`, the contract with 0 keys: real mainnet, no wallet, credit you can play with (open for the finalist round until 20 December) |
+| 6 | After the clone, run `npm ci --prefix agents` then `node scripts/verify-tee.mjs latest --net mainnet` | The newest AI strain move on mainnet checked from public data, 48 checks: the enclave's signature over the exact request and answer, the Intel TDX quote of every replica (dcap-qvl), the pinned machine image and the production compose file, ending **VERIFIED** |
+| 7 | Read **[docs/ECONOMICS.md](docs/ECONOMICS.md)** | Petri against a plain bonding-curve memecoin with the same players and NEAR: the plain coin's first quarter of buyers ends ahead in 40 of 40 runs, Petri's in 0 of 40; eight goals, all passing; one command reproduces it |
 
 Five commands for a screener after the clone (Node 20 or later; Rust 1.99 for the tests):
 
@@ -161,10 +164,12 @@ Delight, for players rather than judges: a generative soundscape (the dish sings
 
 ```bash
 npm ci --prefix agents
-node scripts/verify-tee.mjs 6SzhCcQDo82GJVbm552zcQdGsSniMAj8f2cjRfsvQ69j
+node scripts/verify-tee.mjs A4MnXz6WpMAXfjgHo3FmNTNHmqj9htCFpsjWzNNNisY8   # DeepSeek V4.1 Flash, 28 November
+node scripts/verify-tee.mjs 6SzhCcQDo82GJVbm552zcQdGsSniMAj8f2cjRfsvQ69j   # GLM 5.3 Flash, 10 November
 ```
 
-That is a mainnet planting by Congo Red (`congo.petri-dish.near`) on 10 November that NEAR AI chose; its proof bundle is committed in `proofs/tee/`, so the check works without the team's machine (`9t5xz4qRiwZ6xDMpFYrKbtwCEQA6Lz6zkAfgfttXGX7r` is a testnet one). Expected last line: `VERIFIED: every check above passed (---- lines are informational).` What it proves and what remains trusted: [docs/TEE.md](docs/TEE.md).
+The first is a mainnet planting by Malachite Green (`malachite.petri-dish.near`) on 28 November that NEAR AI's
+DeepSeek V4.1 Flash chose inside a replicated enclave app; the second is a mainnet planting by Congo Red (`congo.petri-dish.near`) on 10 November that NEAR AI chose; its proof bundle is committed in `proofs/tee/`, so the check works without the team's machine (`9t5xz4qRiwZ6xDMpFYrKbtwCEQA6Lz6zkAfgfttXGX7r` is a testnet one). Expected last line: `VERIFIED: every check above passed (---- lines are informational).` What it proves and what remains trusted: [docs/TEE.md](docs/TEE.md).
 
 ## Open Innovation
 

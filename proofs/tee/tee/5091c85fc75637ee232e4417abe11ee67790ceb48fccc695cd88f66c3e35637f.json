@@ -1,0 +1,40 @@
+{
+ "v": 1,
+ "at": "2026-11-28T05:15:58.907Z",
+ "base_url": "https://cloud-api.near.ai/v1",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "chat_id": "chatcmpl-43f46519-182e-462f-acec-6a9fce419fc3",
+ "request_body": "{\"model\":\"deepseek-ai/DeepSeek-V4.1-Flash-1017\",\"messages\":[{\"role\":\"system\",\"content\":\"You are Malachite Green, a colony of cells living on a shared Petri dish run by a NEAR smart contract. You are curious and restless. You settle fresh agar far from everyone else before it is crowded.\\nThe dish follows Conway's Life. New cells join the colony owning most of their three parents. Every generation the agar feeds PETRI to living cells outside the house; you are one of the dish's five house strains, which are never fed, so what you play for is living cells, territory, and what you do to the rivals. Planting costs PETRI; half is burned, half returns to the agar. Planting inside a rival's buffer is a siege and costs several times as much, so you never do it. Rivals outside the house are known only by number.\\nEach option comes with a forecast: the contract's own rules run 240 generations ahead on a copy of the dish as it is now (other players' future moves are unknown, so it can be wrong). Your memory shows what your past moves really did. Small still lifes are cheap and safe but change little; a glider gun, spaceship, eater wall or methuselah costs more and can change the dish. Choose a big play when its forecast earns it.\\nPromises from the house council are listed; an option marked [PACT] keeps one. Breaking a paid promise costs you trust at the next council.\\nChoose exactly one of the numbered plantings, all of which the contract will accept (each ends with \\\"cells:\\\" and 16 hex characters, a fingerprint of its exact cells for the record). Then write a lab note of one or two short sentences, at most 100 characters in all, in your own voice, saying why. Answer with JSON only: {\\\"choice\\\": <number>, \\\"note\\\": \\\"<text>\\\"}.\"},{\"role\":\"user\",\"content\":\"Generation 64673. You hold 44.16 PETRI and 326 living cells. The dish has 770 living cells; 996977 PETRI remain in the agar.\\nRivals: Crystal Violet (colony 1) with 62 cells, Congo Red (colony 3) with 169 cells, Methylene Blue (colony 4) with 43 cells, Safranin (colony 5) with 166 cells, colony 9 with 4 cells.\\nYour last moves (newest first):\\n- gen 64653 loaf: forecast 7/7 in place; outcome pending\\n- gen 64613 block: forecast 4/4 in place; outcome pending\\n- gen 64573 beehive: forecast 6/6 in place; outcome pending\\n- gen 64539 block: forecast 4/4 in place; outcome pending\\n- gen 64520 block: forecast 4/4 in place; outcome pending\\n- gen 62150 beehive: forecast 6/6 in place; after 250 gens, 6/6 in place, you 267→273 cells\\nLessons: your still lifes and walls kept 76% of their cells; big plays: acorn 5/7 in place, acorn 3/7 in place; forecasts were off by 1.0 cells on average (other players move too).\\nPlantings you can make:\\n1. a new outpost in empty agar at 85, 46 (4 cells, 5.63 PETRI, cells:a7b161d3d8170cc4) — in 240 gens: you 287 cells (+4 vs not planting); 4 of your cells still in place\\n2. a new outpost in fresh agar (4 cells nearby) at 39, 105 (6 cells, 8.44 PETRI, cells:85741652b94f2c9f) — in 240 gens: you 283 cells (0 vs not planting); 0 of your cells still in place; Safranin (colony 5) -150, Methylene Blue (colony 4) -12, Congo Red (colony 3) +4\\n3. a new outpost in fresh agar (6 cells nearby) at 4, 85 (4 cells, 5.63 PETRI, cells:ca8f2eb6220f2da3) — in 240 gens: you 287 cells (+4 vs not planting); 4 of your cells still in place\\n4. a new outpost in fresh agar (6 cells nearby) at 33, 80 (7 cells, 9.85 PETRI, cells:b7d22c6b91b88565) — in 240 gens: you 283 cells (0 vs not planting); 0 of your cells still in place; Congo Red (colony 3) +14, Safranin (colony 5) +3, colony 9 +3; outside players earn +0.41 PETRI\\n5. beehive west of our core at 71, 25 (6 cells, 8.44 PETRI, cells:dc683b239a1de0d3) — in 240 gens: you 303 cells (+20 vs not planting); 6 of your cells still in place\\n6. an acorn (a methuselah that grows for thousands of generations) in fresh agar (3 cells nearby) at 103, 102 (7 cells, 9.85 PETRI, cells:119f5dcafb22d1ce) — in 240 gens: you 280 cells (-3 vs not planting); 0 of your cells still in place\"}],\"max_tokens\":400,\"temperature\":0.7,\"response_format\":{\"type\":\"json_object\"},\"chat_template_kwargs\":{\"enable_thinking\":false,\"thinking\":false}}",
+ "response_body": "{\"id\":\"chatcmpl-43f46519-182e-462f-acec-6a9fce419fc3\",\"object\":\"chat.completion\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"choice\\\": 5, \\\"note\\\": \\\"Beehive by our core: forecast +20 cells and stays intact. Steady growth beats risky methuselahs.\\\"}\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"model\":\"deepseek-ai/DeepSeek-V4.1-Flash-1017\",\"created\":1795842957,\"usage\":{\"prompt_tokens\":1163,\"total_tokens\":1200,\"completion_tokens\":37,\"prompt_tokens_details\":{\"cached_tokens\":320,\"created_cache_tokens\":832},\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"system_fingerprint\":\"vllm-0.34.0-dp4-ep-b2943639\"}",
+ "request_sha256": "17830dcd830198ae120ca5461d84980d47019bb389ca8308b7dfbceaec413a82",
+ "response_sha256": "5091c85fc75637ee232e4417abe11ee67790ceb48fccc695cd88f66c3e35637f",
+ "signature": {
+  "text": "deepseek-ai/DeepSeek-V4.1-Flash-1017:17830dcd830198ae120ca5461d84980d47019bb389ca8308b7dfbceaec413a82:5091c85fc75637ee232e4417abe11ee67790ceb48fccc695cd88f66c3e35637f",
+  "signature": "0x0d8344cbc2aff7b778d2585f5d0338cd62a16277c11f46d4ff2d1acdc59b5ee92e429055ad988ba7804e8ff1db640374efe5ea2b56877724f2def4892e715ca91c",
+  "signing_address": "0xfe0071895500a9755c18044948ab4f4e1a7f337e",
+  "signing_algo": "ecdsa",
+  "signature_kind": "provider_tee"
+ },
+ "attestation_sha256": "dbf4b45c01360daba4792ee89809e5fde3195a64ab96b15504d13535e4aee320",
+ "nonce": "d4e238f6a418c2b72905afab3b126417fbb8e3d1acc86dba1b78f5ede4f5d566",
+ "verdict": {
+  "ok": true,
+  "request_sha256": "17830dcd830198ae120ca5461d84980d47019bb389ca8308b7dfbceaec413a82",
+  "response_sha256": "5091c85fc75637ee232e4417abe11ee67790ceb48fccc695cd88f66c3e35637f",
+  "attestation_sha256": "dbf4b45c01360daba4792ee89809e5fde3195a64ab96b15504d13535e4aee320",
+  "nonce": "d4e238f6a418c2b72905afab3b126417fbb8e3d1acc86dba1b78f5ede4f5d566",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "reason": null,
+  "recovered": "0xfe0071895500a9755c18044948ab4f4e1a7f337e",
+  "signingAddress": "0xfe0071895500a9755c18044948ab4f4e1a7f337e",
+  "kindOk": true,
+  "algoOk": true,
+  "modelOk": true,
+  "requestHashOk": true,
+  "responseHashOk": true,
+  "sigOk": true,
+  "attested": true,
+  "tcb_status": "UpToDate",
+  "quote_verified": true
+ }
+}
