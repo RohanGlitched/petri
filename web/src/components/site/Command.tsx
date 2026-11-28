@@ -24,7 +24,20 @@ export function Command({ text, label, note }: { text: string; label?: string; n
         </button>
       </figcaption>
       <pre tabIndex={0}>
-        <code>{text}</code>
+        {/* Each word unbroken, so a phone wraps the command only between words (never inside a --flag). */}
+        <code>
+          {text.split("\n").map((line, i) => (
+            <span key={i}>
+              {i > 0 && "\n"}
+              {line.split(" ").map((w, j) => (
+                <span key={j}>
+                  {j > 0 && " "}
+                  <span className={s.word}>{w}</span>
+                </span>
+              ))}
+            </span>
+          ))}
+        </code>
       </pre>
       {note && <p className={s.note}>{note}</p>}
     </figure>

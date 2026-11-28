@@ -28,5 +28,6 @@
 .note { margin: 2px 10px 0 0; font-size: 13px; color: var(--dim); }
 /* Phones: the whole command shows, wrapped; Copy takes it exactly as written. */
 @media (max-width: 700px) {
-  .cmd code { white-space: pre-wrap; overflow-wrap: break-word; font-size: 13px; }
+  .cmd code { white-space: pre-wrap; font-size: 13px; }
+  .word { white-space: nowrap; }
 }
