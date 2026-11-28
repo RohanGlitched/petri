@@ -1200,3 +1200,8 @@
    action bar, and the card keeps room below it. */
 .noteField { margin-bottom: 18px; }
 .noteField input { scroll-margin-bottom: 120px; scroll-margin-top: 80px; }
+
+/* Phones: the start panel's fold button is a 40 px tap target. */
+@media (max-width: 799px) {
+  .fold { width: 40px; height: 40px; }
+}

@@ -322,6 +322,7 @@ function rows(data: Partial<Record<Network, NetData>>): Row[] {
     statusText: waiting ? "reading" : teeM && teeM.ok > 0 ? `${teeM.ok}/${teeM.nearAi} signatures` : "verified on testnet",
     links: [
       { label: "agents/tee.mjs", href: code("agents/tee.mjs") },
+      { label: "one-command check", href: "#tee-check" },
       { label: "scripts/verify-tee.mjs", href: code("scripts/verify-tee.mjs") },
       { label: "agents/model.mjs", href: code("agents/model.mjs") },
     ],

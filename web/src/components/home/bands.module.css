@@ -210,6 +210,7 @@
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .term pre { margin: 0; overflow-x: auto; }
+.termWrap { margin-top: 28px; }
 .term code { font: 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text-2); white-space: pre; }
 .chainCard {
   display: grid;
@@ -239,6 +240,8 @@
 .parts li:first-child { border-top: 0; padding-top: 0; }
 .parts p { margin: 6px 0 0; font-size: 15.5px; }
 .where { font-size: 13.5px; color: var(--amber); }
+.compare { margin-top: 64px; }
+@media (max-width: 700px) { .compare { margin-top: 44px; } }
 .where a { color: var(--amber); }
 
 .cta {
@@ -364,3 +367,4 @@
 }
 
 .tideCard { margin: 0 0 40px; }
+.filmLink { display: inline-flex; align-items: center; min-height: 40px; margin-top: 10px; font-size: 14.5px; color: var(--amber); }

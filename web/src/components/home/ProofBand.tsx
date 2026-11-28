@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useLive, int } from "@/lib/live";
 import { REPO } from "@/lib/config";
-import { TESTS } from "@/lib/facts";
+import { TESTS, FILM } from "@/lib/facts";
 import { useNet } from "@/lib/use-net";
 import s from "./bands.module.css";
 import { ReadMore, PhoneMore } from "@/components/site/ReadMore";
+import { PlainCompare } from "@/components/coin/PlainCompare";
+import { Command } from "@/components/site/Command";
 
 const PARTS = [
   {
@@ -60,13 +62,13 @@ export function ProofBand() {
               <Link className="btn btn-amber" href="/verify">Replay from genesis</Link>
             </p>
             {/* The same replay without this site: the script needs nothing installed and reads NEAR RPC directly. */}
-            <div className={s.term}>
-              <span className="muted small">Or from a terminal, with nothing of ours in between</span>
-              <pre>
-                <code>{`git clone ${REPO}
-cd petri && node scripts/verify.mjs --network ${net.network}`}</code>
-              </pre>
-              <span className="muted small">It reads the dish at one final block, replays every generation with the same engine and exits 0 when every check matches.</span>
+            <div className={s.termWrap}>
+              <Command
+                label="Or from a terminal, with nothing of ours in between"
+                text={`git clone ${REPO}
+cd petri && node scripts/verify.mjs --network ${net.network}`}
+                note="It reads the dish at one final block, replays every generation with the same engine and exits 0 when every check matches."
+              />
             </div>
           </div>
           <PhoneMore label="The five parts, and where each one lives">
@@ -86,6 +88,9 @@ cd petri && node scripts/verify.mjs --network ${net.network}`}</code>
           </ul>
           </PhoneMore>
         </div>
+        <div className={s.compare}>
+          <PlainCompare id="vs-plain" />
+        </div>
       </div>
     </section>
   );
@@ -104,6 +109,7 @@ export function CtaBand() {
               : "On the mainnet dish the NEAR is real: connect a NEAR wallet and stake 0.02 NEAR, or pay with USDC, ETH, SOL or BTC through NEAR Intents."}
           </p>
           <Link className="btn btn-amber" href="/dish">Start a colony</Link>
+          <a className={s.filmLink} href={FILM.url} target="_blank" rel="noopener">Or watch the {FILM.seconds}-second film first</a>
         </div>
       </div>
     </section>

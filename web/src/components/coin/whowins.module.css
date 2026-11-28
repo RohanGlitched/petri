@@ -91,3 +91,8 @@
   .receipt div { flex-direction: column; gap: 2px; }
   .receipt dd { white-space: normal; }
 }
+
+/* Phones: the scenario tabs are 40 px tap targets. */
+@media (max-width: 799px) {
+  .tab, .tabOn { min-height: 40px; }
+}

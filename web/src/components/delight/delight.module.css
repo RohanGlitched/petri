@@ -128,3 +128,9 @@
 @media (pointer: coarse) {
   .kbd { display: none; }
 }
+
+/* Phones: the cinema, sound and time-lapse pills are 40 px tap targets. */
+@media (max-width: 799px) {
+  .pill { height: 40px; min-width: 40px; }
+  .vol input { height: 40px; }
+}

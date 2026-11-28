@@ -779,3 +779,8 @@ main:focus-visible { outline: none; }
   text-decoration: none;
 }
 .tee-chip:hover { background: rgba(159, 216, 168, 0.2); color: var(--ok, #9fd8a8); }
+
+/* Phones: small buttons are still full 40 px tap targets. */
+@media (max-width: 799px) {
+  .btn-small { min-height: 40px; }
+}

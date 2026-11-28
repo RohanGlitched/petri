@@ -47,3 +47,8 @@
 :global(.band-paper) .stats div { background: rgba(29, 18, 8, 0.04); box-shadow: inset 0 0 0 1px rgba(29, 18, 8, 0.12); }
 :global(.band-paper) .stats dt { color: var(--ink-3); }
 :global(.band-paper) .stats dd { color: var(--ink); }
+
+/* Phones: the scenario tabs are 40 px tap targets. */
+@media (max-width: 799px) {
+  .tab, .tabOn { min-height: 40px; }
+}

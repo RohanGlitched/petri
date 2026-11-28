@@ -7,6 +7,7 @@ import { useState } from "react";
 import data from "@/data/whowins.json";
 import { REPO } from "@/lib/config";
 import s from "./whowins.module.css";
+import { PlainCompare } from "./PlainCompare";
 
 type Band = number[];
 type KindRow = {
@@ -115,6 +116,8 @@ export function WhoWins() {
           rules.
         </p>
       </div>
+
+      <PlainCompare id="coin-vs-plain" />
 
       <div className={s.tabs} role="tablist" aria-label="Scenario">
         {SCEN.map((x, j) => (

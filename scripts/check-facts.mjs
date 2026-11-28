@@ -23,6 +23,7 @@ const tests = { contract: +pick(/contract: (\d+)/, "TESTS.contract"), core: +pic
 const checks = +pick(/checks: (\d+)/, "VERIFY.checks");
 const cliChecks = +pick(/VERIFY_CLI_CHECKS = (\d+)/, "VERIFY_CLI_CHECKS");
 const cliRows = cliChecks + 1;
+const teeChecks = +pick(/VERIFY_TEE_CHECKS = (\d+)/, "VERIFY_TEE_CHECKS");
 const purse = { purse: +pick(/purse: (\d+), factory/, "PURSE.tests.purse"), factory: +pick(/factory: (\d+), json/, "PURSE.tests.factory"), json: +pick(/json: (\d+)/, "PURSE.tests.json"), bytes: pick(/bytes: ([\d_]+)/, "PURSE.bytes").replaceAll("_", "") };
 purse.total = purse.purse + purse.factory + purse.json;
 const purseBytes = Number(purse.bytes).toLocaleString("en-US");
@@ -66,9 +67,9 @@ for (const f of FILES) {
     .forEach((line, i) => {
       const at = `${relative(root, join(root, f)).replaceAll("\\", "/")}:${i + 1}`;
       for (const [re, why] of STALE) if (re.test(line)) hits.push(`${at}  ${why}: ${line.trim().slice(0, 140)}`);
-      // A count of checks written out must be one of today's: /verify's or the terminal script's.
+      // A count of checks written out must be one of today's: /verify's, the terminal script's or verify-tee's.
       for (const m of line.matchAll(/\b(\d{2}) checks\b/g))
-        if (+m[1] !== checks && +m[1] !== cliChecks) hits.push(`${at}  /verify shows ${checks} checks, verify.mjs ${cliChecks}: ${line.trim().slice(0, 140)}`);
+        if (+m[1] !== checks && +m[1] !== cliChecks && +m[1] !== teeChecks) hits.push(`${at}  /verify shows ${checks} checks, verify.mjs ${cliChecks}, verify-tee.mjs ${teeChecks}: ${line.trim().slice(0, 140)}`);
       // Row and test counts written out by hand: /verify's checks, verify.mjs's rows, the engine's and contract's tests.
       for (const m of line.matchAll(/\b(\d{2}) (?:rows|checks) on the page\b|\bshows (\d{2}) (?:rows|checks)\b|\b(\d{2}) on the page\b/g)) {
         const n = +(m[1] ?? m[2] ?? m[3]);

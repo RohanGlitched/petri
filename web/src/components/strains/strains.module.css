@@ -209,5 +209,5 @@
 }
 @media (max-width: 700px) {
   .notesFold > li:nth-child(n + 3) { display: none; }
-  .moreNotes { display: block; }
+  .moreNotes { display: block; min-height: 40px; }
 }

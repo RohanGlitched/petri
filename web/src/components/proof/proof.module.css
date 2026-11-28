@@ -192,3 +192,38 @@
 /* /sim before the live dish has loaded: the simulation's height, held. */
 .simHold { min-height: 1900px; }
 @media (max-width: 799px) { .simHold { min-height: 3700px; } }
+
+/* The one-command TEE check, under the live claims. */
+.teeCheck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  min-width: 0;
+}
+.teeText { display: grid; gap: 10px; min-width: 0; max-width: 78ch; }
+.teeText h3 { margin: 0; }
+.teeText p { margin: 0; color: var(--text-2); font-size: 15px; }
+.teeText b { color: var(--ok); font-weight: 600; letter-spacing: 0.02em; }
+.teeModel { font-size: 14px !important; color: var(--dim) !important; }
+.teeModel code { font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
+.teeCmd { display: grid; gap: 10px; min-width: 0; }
+.teeLinks { margin: 0; font-size: 14px; color: var(--dim); }
+.teeLinks a { color: var(--amber); display: inline-block; padding: 6px 0; }
+@media (max-width: 900px) {
+  .teeCheck { padding: 20px 16px; }
+}
+
+/* Phones: the on-this-page links and the filter chips are 40 px tap targets. */
+@media (max-width: 799px) {
+  .jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; }
+  .chip, .chipOn { min-height: 40px; }
+}
+
+/* The finalist film, one quiet link under the judge desk's lede. */
+.film { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 4px; font-size: 14px; color: var(--dim); }

@@ -414,3 +414,11 @@
   .actions :global(.btn) { padding: 0 16px; font-size: 14.5px; white-space: nowrap; }
   .stats div:nth-child(3) .statSub { display: none; }
 }
+/* Short phones (an iPhone SE is 375 x 667): the bottom-anchored copy ran taller than the screen, so the badge and the
+   headline's first line sat under the bar. Keep the first row of live numbers (the agar's figure is in the coin band below). */
+@media (max-width: 600px) and (max-height: 740px) {
+  .stats > div:nth-last-child(-n + 2) { display: none; }
+  .live { margin-bottom: 10px; }
+  .row { margin-bottom: 14px; }
+  .cue { margin-top: 12px; padding-top: 10px; }
+}

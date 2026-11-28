@@ -36,6 +36,16 @@ export function FreeMainnetOffer({ onFree, busy }: { onFree: () => void; busy: b
   const st = useFreeMainnet();
   const now = useNow();
   const [code, setCode] = useState("");
+  // On a phone the start card sits under the dish, below the first screen. While the offer's button is still below the
+  // screen, a bar at the bottom names it and brings it into view (the code field above it stays in reach).
+  const [btn, setBtn] = useState<HTMLButtonElement | null>(null);
+  const [below, setBelow] = useState(false);
+  useEffect(() => {
+    if (!btn || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setBelow(!e.isIntersecting && e.boundingClientRect.top > 0));
+    io.observe(btn);
+    return () => io.disconnect();
+  }, [btn]);
   if (!st?.on) return null;
   const cap = st.cap ?? 40;
   const left = st.left ?? 0;
@@ -102,9 +112,26 @@ export function FreeMainnetOffer({ onFree, busy }: { onFree: () => void; busy: b
           />
         </label>
       )}
-      <button className={`btn ${f.cta}`} onClick={go} disabled={busy || (needCode && !code.trim())}>
+      <button ref={setBtn} className={`btn ${f.cta}`} onClick={go} disabled={busy || (needCode && !code.trim())}>
         Play free on mainnet (no wallet)
       </button>
+      {below && (
+        <div className={f.jumpBar}>
+          <button
+            type="button"
+            className={`btn ${f.cta} ${f.jump}`}
+            onClick={() => {
+              btn?.closest(`.${f.offer}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+              btn?.focus({ preventScroll: true });
+            }}
+          >
+            Play free on mainnet (no wallet)
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+              <path d="M7 2v9M3 7.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+      )}
       <p className={f.lead}>Credit you can play with, not withdraw.</p>
       <p className={f.fine}>
         Your browser makes a key; the site&rsquo;s relayer opens its NEAR account, pays the gas and sponsors 0.05 NEAR of credit

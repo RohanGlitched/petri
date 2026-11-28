@@ -2,7 +2,9 @@ import Link from "next/link";
 import { Claims } from "@/components/proof/Claims";
 import { Feed } from "@/components/proof/Feed";
 import { Mechanics } from "@/components/proof/Mechanics";
+import { TeeCheck } from "@/components/proof/TeeCheck";
 import { TRACKS } from "@/lib/tracks";
+import { FILM } from "@/lib/facts";
 import s from "@/components/proof/proof.module.css";
 
 export const metadata = {
@@ -24,6 +26,13 @@ export default function JudgesPage() {
             below is typed in by hand; each row reads NEAR RPC, the strains&rsquo; public log or a full replay of the ledger, and links the code, the
             test and the transactions behind it.
           </p>
+          <p className={s.film}>
+            <a className="btn btn-ghost btn-small" href={FILM.url} target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor" /></svg>
+              Watch the {FILM.seconds}-second film
+            </a>
+            <span>On YouTube</span>
+          </p>
           <nav className={s.jump} aria-label="On this page">
             <a href="#claims">Live claims</a>
             <a href="#tracks">Each track&rsquo;s prompt</a>
@@ -44,6 +53,7 @@ export default function JudgesPage() {
             <p>Green holds on chain now; amber holds on one dish; red would be a failure. The replay rows download each dish&rsquo;s whole ledger and replay it from generation zero in this browser, so they finish last.</p>
           </div>
           <Claims />
+          <TeeCheck />
         </div>
       </section>
 

@@ -36,6 +36,9 @@ export const VERIFY = { checks: 43, notes: 1 };
  * (mainnet: "PASS Full-access keys 0"; testnet: a note on the key the team keeps). */
 export const VERIFY_CLI_CHECKS = 46;
 export const VERIFY_CLI_ROWS = VERIFY_CLI_CHECKS + 1;
+/** What `node scripts/verify-tee.mjs latest --net mainnet` prints for a DeepSeek V4.1 Flash move (run on 28 November):
+ * 48 PASS lines (the enclave's signature, the TDX quote of every replica, the pinned image and compose file), then VERIFIED. */
+export const VERIFY_TEE_CHECKS = 48;
 
 /** The living slides' purse (purse/): `cargo test` in purse/ runs the purse's, the factory's and the JSON kit's tests.
  * The v2 purse every factory-sealed slide runs is PURSE.bytes; the first purses (v1: mainnet slide 14, testnet slides
@@ -51,3 +54,20 @@ export const LOCKED = {
   tx: "Dsn8BxvX1goYvUAKVpmNPJ98PsVa5mAXgSwA28WQpaeR",
   url: "https://nearblocks.io/txns/Dsn8BxvX1goYvUAKVpmNPJ98PsVa5mAXgSwA28WQpaeR",
 } as const;
+
+/** Petri against a plain bonding-curve memecoin with the same players, NEAR and days: `cargo run --release -- out-econ2
+ * econ2 --seeds 10` from sim/ (sim/out-econ2/headline.md, docs/ECONOMICS.md). Four sixty-day scenarios (boom, steady,
+ * decline, whale siege), ten seeds each. `runs` is how many of the 40 runs the first quarter of arrivals ended ahead as a
+ * group; `skill` is the range over scenarios of the median R-pentomino player's NEAR back per NEAR over the median
+ * 3-NEAR whale's. */
+export const ECON = {
+  runs: 40,
+  scenarios: 4,
+  seeds: 10,
+  firstQuarterAhead: { petri: 0, plain: 40 },
+  skill: { petri: [1.45, 2.38], plain: [0.64, 0.96] },
+  command: "cargo run --release -- out-econ2 econ2 --seeds 10",
+} as const;
+
+/** The finalist film on YouTube. */
+export const FILM = { url: "https://youtu.be/e0xljOFMOEw", seconds: 80 } as const;
