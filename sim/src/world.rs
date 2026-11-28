@@ -357,9 +357,23 @@ pub struct Acct {
     pub bought: u128,
     pub join_units: u128,
     pub day1: Option<Snap>,
+    /// Economics report (read only): every NEAR the account paid (attached or gas), summed per hour of wall clock
+    /// (`tide_every` generations), as (hour, yoctoNEAR). The plain-memecoin control replays it.
+    pub paid_hours: Vec<(u64, u128)>,
 }
 
 impl Acct {
+    /// Economics report: `y` yoctoNEAR paid at wall generation `t`.
+    fn log_paid(&mut self, t: u64, every: u64, y: u128) {
+        if y == 0 {
+            return;
+        }
+        let h = t / every.max(1);
+        match self.paid_hours.last_mut() {
+            Some(last) if last.0 == h => last.1 += y,
+            _ => self.paid_hours.push((h, y)),
+        }
+    }
     pub fn kind(&self) -> Kind {
         self.kind.unwrap()
     }
@@ -519,6 +533,8 @@ pub struct GroupOut {
     pub bought: u128,
     pub day1: Snap,
     pub day1_n: usize,
+    /// Every NEAR the player paid (attached or gas), per hour of wall clock, summed over its colonies: (hour, yocto).
+    pub paid_hours: Vec<(u64, u128)>,
 }
 
 impl GroupOut {
@@ -566,6 +582,8 @@ pub struct WorldOut {
     pub royalties: u128,
     pub storage_players: u128,
     pub storage_vault: u128,
+    /// Economics report: what sales' records cost, paid from the NEAR the vault sent out for them.
+    pub sale_storage: u128,
     pub storage_contract: i128,
     pub keeper: Keeper,
     pub keeper_pot: u128,
@@ -721,6 +739,7 @@ pub struct World {
     royalties: u128,
     storage_players: u128,
     storage_vault: u128,
+    sale_storage: u128,
     storage_contract: i128,
     keeper: Keeper,
     relayer_near: u128,
@@ -1116,6 +1135,7 @@ impl World {
             royalties: 0,
             storage_players: 0,
             storage_vault: 0,
+            sale_storage: 0,
             storage_contract: 0,
             keeper: Keeper::default(),
             relayer_near,
@@ -1317,6 +1337,7 @@ impl World {
                 } else {
                     a.gas += y;
                     a.wallet = a.wallet.saturating_sub(y);
+                    a.log_paid(self.t, self.r.tide_every, y);
                 }
             }
             Payer::Keeper => {
@@ -1723,9 +1744,11 @@ impl World {
 
     fn take(&mut self, i: usize, att: u128, cred: u128) {
         let t = self.t;
+        let every = self.r.tide_every;
         let a = &mut self.accts[i];
         a.wallet -= att;
         a.attached += att;
+        a.log_paid(t, every, att);
         self.near_attached += att;
         if cred > 0 {
             let from_won = a.won.min(cred);
@@ -1871,6 +1894,8 @@ impl World {
         self.storage_players += storage;
         self.near_attached += near;
         self.accts[i].attached += near;
+        let (t, every) = (self.t, self.r.tide_every);
+        self.accts[i].log_paid(t, every, near);
         self.accts[i].balance += units;
         self.attach(i, paid);
         let id = self.accts[i].id;
@@ -2124,6 +2149,7 @@ impl World {
         }
         self.vault -= near;
         self.sell_left -= near;
+        self.sale_storage += storage;
         self.storage_players += storage;
         let paid = near - storage;
         let id = self.accts[i].id as usize;
@@ -2599,7 +2625,10 @@ impl World {
             }
             // An ft_transfer: 1 yoctoNEAR and about 3 TGas, which the guest's own key could not attach; the operator
             // pays it from a full-access key on the guest account.
-            self.accts[op].gas += (3.0 * YOCTO_PER_GGAS * 1000.0) as u128;
+            let ft_gas = (3.0 * YOCTO_PER_GGAS * 1000.0) as u128;
+            self.accts[op].gas += ft_gas;
+            let (t, every) = (self.t, self.r.tide_every);
+            self.accts[op].log_paid(t, every, ft_gas);
             if self.r.kept_rule && !self.accts[i].attached_flag {
                 self.accts[i].kept_refused += 1;
                 self.accts[i].transfer_refused = true;
@@ -2660,6 +2689,7 @@ impl World {
             a.pact_paid += price;
             a.wallet -= storage + gas;
             a.gas += storage + gas;
+            a.log_paid(self.t, self.r.tide_every, storage + gas);
             self.storage_players += storage;
             self.accts[j].balance += price;
             self.accts[j].pact_in += price;
@@ -3266,6 +3296,7 @@ impl World {
                 bought: 0,
                 day1: Snap::default(),
                 day1_n: 0,
+                paid_hours: Vec::new(),
             });
             e.budget += a.budget;
             e.vault_in += a.vault_in;
@@ -3273,6 +3304,19 @@ impl World {
             if let Some(d) = &a.day1 {
                 e.day1.add(d);
                 e.day1_n += 1;
+            }
+            if !a.paid_hours.is_empty() {
+                let mut m = std::mem::take(&mut e.paid_hours);
+                m.extend(a.paid_hours.iter().copied());
+                m.sort_unstable_by_key(|x| x.0);
+                let mut merged: Vec<(u64, u128)> = Vec::with_capacity(m.len());
+                for (h, y) in m {
+                    match merged.last_mut() {
+                        Some(last) if last.0 == h => last.1 += y,
+                        _ => merged.push((h, y)),
+                    }
+                }
+                e.paid_hours = merged;
             }
             e.kept_refused += a.kept_refused;
             e.kept_left += a.kept;
@@ -3349,6 +3393,7 @@ impl World {
                 royalties: self.royalties,
                 storage_players: self.storage_players,
                 storage_vault: self.storage_vault,
+                sale_storage: self.sale_storage,
                 storage_contract: self.storage_contract,
                 keeper: self.keeper.clone(),
                 keeper_pot: self.keeper_pot,

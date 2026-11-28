@@ -401,6 +401,7 @@ impl Rules {
                 "min_cell_price" => r.min_cell_price = n(),
                 "min_join" => r.min_join = n(),
                 "payback" => r.payback = n() as u32,
+                "burn_bps" => r.burn_bps = n() as u16,
                 "slide_discount_bps" => r.slide_discount_bps = n() as u16,
                 "slide_royalty_bps" => r.slide_royalty_bps = n() as u16,
                 "slide_cells_price" => r.slide_cells_price = n(),

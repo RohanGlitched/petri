@@ -8,10 +8,13 @@
 //!
 //! ```text
 //! cargo run --release -- <out_dir> all [--testnet path] [--mainnet path] [--seeds n]
+//! cargo run --release -- out-econ2 econ2 [--seeds 10]    # goals, controls and the plain-memecoin comparison
 //! ```
 
 mod econ;
+mod econ2;
 mod model;
+mod plain;
 mod sixty;
 mod world;
 
@@ -519,6 +522,7 @@ fn main() {
         Some("all") => all(&out_dir, &rt, &rm, (&tpath, &mpath), seeds),
         Some("days60") => sixty::days60(&out_dir, &rm, opt(&opts, "seeds").and_then(|s| s.parse().ok()).unwrap_or(5)),
         Some("econ") => econ::econ(&out_dir, &rm, opt(&opts, "seeds").and_then(|s| s.parse().ok()).unwrap_or(10)),
+        Some("econ2") => econ2::econ2(&out_dir, &rm, opt(&opts, "seeds").and_then(|s| s.parse().ok()).unwrap_or(10)),
         Some("bench") => sixty::bench(&out_dir, &rm, opt(&opts, "seasons").and_then(|s| s.parse().ok()).unwrap_or(1000)),
         Some("probe") => {
             let pat = args.get(3).cloned().unwrap_or_default();
@@ -533,7 +537,7 @@ fn main() {
                 print!("{}", out);
             }
         }
-        _ => eprintln!("usage: petri-sim <out_dir> all|days60|bench|econ [--testnet path] [--mainnet path] [--seeds n] [--seasons n]"),
+        _ => eprintln!("usage: petri-sim <out_dir> all|days60|bench|econ|econ2 [--testnet path] [--mainnet path] [--seeds n] [--seasons n]"),
     }
 }
 
