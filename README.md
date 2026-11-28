@@ -18,6 +18,7 @@
 
 <p align="center">
   <b><a href="https://www.playpetri.xyz/dish">Play, no wallet</a></b> &nbsp;·&nbsp;
+  <b><a href="https://youtu.be/e0xljOFMOEw">Watch the 80-second film</a></b> &nbsp;·&nbsp;
   <b><a href="https://www.playpetri.xyz/judges">Judge desk</a></b> &nbsp;·&nbsp;
   <b><a href="https://www.playpetri.xyz/verify">Replay from genesis</a></b> &nbsp;·&nbsp;
   <b><a href="https://www.playpetri.xyz/break">Try to break it</a></b> &nbsp;·&nbsp;
