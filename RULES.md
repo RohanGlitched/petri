@@ -859,7 +859,7 @@ below).
 
 ### Free play on mainnet (judging only)
 
-From 14 November 2026 18:00 UTC to 19 November 00:00 UTC, when the site's server has `PETRI_MAINNET_GUESTS=1` and a
+From 14 November 2026 18:00 UTC to 19 November 00:00 UTC, and again for the finalist round from 28 November 2026 04:30 UTC to 20 December 00:00 UTC, when the site's server has `PETRI_MAINNET_GUESTS=1` and a
 funded relayer, anyone can start a colony on `petri-dish.near` with no wallet, the way testnet free play works. The
 contract is the same; nothing about it changes for these guests. The site's code is `web/src/lib/guest-program.ts`,
 `web/src/lib/implicit-guests.ts`, `web/src/app/api/guest` and `web/src/app/api/relay`.

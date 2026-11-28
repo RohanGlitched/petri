@@ -68,6 +68,7 @@ export function TideCard({ variant = "band", className = "" }: { variant?: "band
         <span className="tide-sub num">generation {int(d.generation + tideIn)}</span>
       </div>
       <dl className="tide-nums">
+        {share >= 1e20 && (
         <div>
           <dt>It shares out</dt>
           <dd className="num">
@@ -75,6 +76,7 @@ export function TideCard({ variant = "band", className = "" }: { variant?: "band
           </dd>
           <p>{rules.tide_bps / 100}% of the vault, split by what each colony earned since the last tide</p>
         </div>
+        )}
         {tides > 0 && (
         <div>
           <dt>Paid so far</dt>

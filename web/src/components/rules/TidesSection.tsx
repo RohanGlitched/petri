@@ -142,7 +142,7 @@ export function TidesSection() {
                 a colony wins is its own.{" "}
                 {net.freePlay
                   ? "On this free-play dish the site's relayer gives every guest 0.05 NEAR of credit this way, so it never has to attach NEAR to a call it relays."
-                  : "On mainnet, free play for the judging window (from 14 November 2026, 18:00 UTC) sponsors each guest this way from a separately funded relayer: credit a guest can play with but never withdraw."}
+                  : "On mainnet, free play for judging (open until 20 December 2026) sponsors each guest this way from a separately funded relayer: credit a guest can play with but never withdraw."}
               </p>
             </div>
             <div className={s.hashes}>
